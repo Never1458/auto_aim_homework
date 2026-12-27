@@ -35,9 +35,8 @@ target_link_libraries(tools PUBLIC ${OpenCV_LIBS} fmt::fmt yaml-cpp spdlog::spdl
 
 add_subdirectory(io)
 
-# TODO(作业): 在 src/main.cpp 中实现主程序后，加回 standard 可执行目标，例如：
-# add_executable(standard src/main.cpp)
-# target_link_libraries(standard PRIVATE ${OpenCV_LIBS} fmt::fmt yaml-cpp spdlog::spdlog auto_aim tools io)
+add_executable(standard src/main.cpp)
+target_link_libraries(standard PRIVATE ${OpenCV_LIBS} fmt::fmt yaml-cpp spdlog::spdlog auto_aim tools io)
 
 add_executable(smoke_test tests/smoke_test.cpp)
 target_link_libraries(smoke_test PRIVATE ${OpenCV_LIBS} fmt::fmt yaml-cpp spdlog::spdlog auto_aim tools)
